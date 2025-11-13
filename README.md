@@ -20,3 +20,4 @@ This is an **Electron** template using **Vite, React, Typescript, TailWindCSS an
 
 **I hope you find this template useful!** If you want to support me you can-
 [<h1 align="center">!["Buy Me A Coffee"](https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png)</h1>](https://www.buymeacoffee.com/georgimy)
+# test
