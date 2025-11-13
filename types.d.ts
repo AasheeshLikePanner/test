@@ -21,5 +21,7 @@ interface Window {
     electron: {
         subscribeStatistics: (callback: (statistics: Statistics) => void) => UnsubscribeFunction;
         getStaticData: () => Promise<StaticData>;
+        transcribeAudioChunk: (audioArrayBuffer: ArrayBuffer) => Promise<string>;
+        onTranscriptionResult: (callback: (result: string) => void) => UnsubscribeFunction;
     }
 }

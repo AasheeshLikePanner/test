@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 
 @plugin "tailwindcss-animate";
@@ -33,7 +34,7 @@
 }
 
 .dark {
-  --background: hsl(0 0% 3.9%);
+  --background: #181818;
   --foreground: hsl(0 0% 98%);
   --card: hsl(0 0% 3.9%);
   --card-foreground: hsl(0 0% 98%);
@@ -97,4 +98,8 @@
   body {
     @apply bg-background text-foreground;
   }
+}
+
+.blur-window {
+    backdrop-filter: blur(10px);
 }

@@ -1,19 +1,17 @@
-import electron from "electron";
+import { contextBridge, ipcRenderer } from 'electron';
 
-electron.contextBridge.exposeInMainWorld("electron", {
-    subscribeStatistics: (callback) =>
-        ipcOn("statistics", stats => {
-            callback(stats);
-        }),
-    getStaticData: () => ipcInvoke("getStaticData")
-} satisfies Window['electron'])
+console.log("Preload script loaded and executing!"); // Added log
 
-function ipcInvoke<Key extends keyof EventPayloadMapping>(key: Key): Promise<EventPayloadMapping[Key]> {
-    return electron.ipcRenderer.invoke(key);
-}
-
-function ipcOn<Key extends keyof EventPayloadMapping>(key: Key, callback: (payload: EventPayloadMapping[Key]) => void) {
-    const cb = (_: Electron.IpcRendererEvent, payload: any) => callback(payload)
-    electron.ipcRenderer.on(key, cb);
-    return () => electron.ipcRenderer.off(key, cb)
-}
+contextBridge.exposeInMainWorld('electron', {
+    saveTempAudio: (audioBuffer: ArrayBuffer) => ipcRenderer.invoke('save-temp-audio', audioBuffer),
+    transcribeAudio: (audioPath: string) => ipcRenderer.invoke('transcribe-audio', audioPath),
+    transcribeTestFile: (filePath: string) => ipcRenderer.invoke('transcribe-test-file', filePath),
+    transcribeAudioChunk: (audioArrayBuffer: ArrayBuffer) => ipcRenderer.invoke('transcribe-audio-chunk', audioArrayBuffer),
+    onTranscriptionResult: (callback: (result: string) => void) => {
+        const handler = (_event: Electron.IpcRendererEvent, result: string) => callback(result);
+        ipcRenderer.on('transcription-result', handler);
+        return () => {
+            ipcRenderer.removeListener('transcription-result', handler);
+        };
+    },
+});
